@@ -25,7 +25,7 @@
 - 基于 Sa-Token 实现登录、退出、当前用户查询。
 - 支持用户、角色、部门管理。
 - 内置 `sys_user`、`sys_role`、`sys_dept`、`sys_user_role`、`sys_user_dept` 等系统表。
-- 支持 `ALL`、`DEPT_AND_SUB`、`DEPT`、`SELF` 四种数据范围。
+- 支持 `ALL`、`DEPT`、`SELF` 三种数据范围。
 
 ### Skills
 
@@ -55,21 +55,6 @@ GitHub 地址：
 ```text
 https://github.com/bigchuidw3/spring-ai-agentx
 ```
-
-为了解决部分同学无法连接 GitHub，或者不想额外下载并手动编译 `spring-ai-agentx` 的问题，当前课程项目已经把 `spring-ai-agentx-core` 的源码放到了本仓库：
-
-```text
-ai-framework/spring-ai-agentx-core
-```
-
-这样直接编译 `LLMentor` 时，会一起编译本地的 `spring-ai-agentx-core`，不需要再单独执行：
-
-```bash
-git clone https://github.com/bigchuidw3/spring-ai-agentx.git
-mvn install
-```
-
-如果想切换到 GitHub 上的最新 `spring-ai-agentx`，可以修改 `agent/dodo-agentx/pom.xml` 里的依赖坐标，把课程内置版本切换为外部框架版本。
 
 ## 环境要求
 
@@ -183,28 +168,3 @@ http://localhost:8889/
 
 其他用户管理中的内置用户，密码均为：123456
 可以用两个账号问同一个 data-agent 问题，对比数据权限和敏感字段脱敏效果。
-
-## 常见问题
-
-### 找不到 spring-ai-agentx-core
-
-请确认你是在仓库根目录执行过完整编译：
-
-```bash
-mvn clean install -DskipTests
-```
-
-这样会把 `ai-framework/spring-ai-agentx-core` 一起编译安装到本地 Maven 仓库，dodo-agentx 才能正常依赖它。
-
-### 图表生成失败
-
-优先检查：
-
-- `mcp-echarts` 是否已启动。
-- `data-agent.chart.mcp-url` 是否为 `http://localhost:3033/mcp`。
-- MinIO 环境变量是否和 `application.yml` 中配置一致。
-- `mcp-echarts` 是否使用 `-t streamable` 启动。
-
-### 不想启用联网搜索
-
-可以不配置 Tavily API Key，并在前端关闭联网开关。关闭后不会注入 Tavily 工具。
