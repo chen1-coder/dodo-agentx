@@ -1,6 +1,6 @@
 # dodo-agentx
 
-`dodo-agentx` 是基于 `spring-ai-agentx` 构建的 Java Web 智能体项目，当前最核心的能力是 **data-agent 数据分析智能体**。
+dodo-agentx 是一个基于 `spring-ai-agentx` 构建的 Java Web 智能体项目，当前最核心的能力是 **data-agent 数据分析智能体**。
 
 用户可以用自然语言查询业务数据库，系统会自动理解问题、查看表结构、生成 SQL、校验 SQL、执行查询，并结合数据权限、敏感字段脱敏、复杂计算和图表生成，最终输出一份数据分析报告。
 
